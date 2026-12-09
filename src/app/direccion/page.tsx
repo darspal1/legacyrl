@@ -42,7 +42,7 @@ export default async function DireccionPage({ params }: DireccionPageProps) {
           "name": "R.L. Legacy S.A.",
           "url": "https://www.legacyrl.com"
         },
-        "image": "https://www.legacyrl.com/director-daniel-rozua.jpg",
+        "image": "https://www.legacyrl.com/daniel-rozua-2026.jpg",
         "parent": [
           {
             "@type": "Person",
