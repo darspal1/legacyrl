@@ -95,8 +95,8 @@ export async function VerticalPage({ locale, pageKey }: { locale: Locale; pageKe
                   <h3 className="font-headline text-4xl leading-tight">{service.title}</h3>
                   <p className="text-[15px] leading-relaxed text-muted-foreground">{service.description}</p>
                   {image && (
-                    <span className="group relative block aspect-[4/3] overflow-hidden">
-                      <Image src={image.imageUrl} alt={service.title} fill sizes="300px" className="object-cover saturate-[.88] transition-transform duration-[1200ms] group-hover:scale-[1.04]" />
+                    <span className="img-frame group relative block aspect-[4/3] overflow-hidden">
+                      <Image src={image.imageUrl} alt={service.title} fill sizes="300px" className="object-cover saturate-[.88]" />
                     </span>
                   )}
                 </article>
@@ -119,8 +119,8 @@ export async function VerticalPage({ locale, pageKey }: { locale: Locale; pageKe
                   <Reveal key={piece.name} delay={(i % 2) * 90}>
                     <article>
                       {image && (
-                        <div className="group relative aspect-[16/10] overflow-hidden">
-                          <Image src={image.imageUrl} alt={piece.name} fill sizes="(max-width:768px) 100vw, 600px" className="object-cover saturate-[.88] transition-transform duration-[1200ms] group-hover:scale-[1.04]" />
+                        <div className="img-frame group relative aspect-[16/10] overflow-hidden">
+                          <Image src={image.imageUrl} alt={piece.name} fill sizes="(max-width:768px) 100vw, 600px" className="object-cover saturate-[.88]" />
                         </div>
                       )}
                       <h3 className="mt-7 font-headline text-4xl">{piece.name}</h3>
