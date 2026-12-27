@@ -1,23 +1,21 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
+import HomePage from '@/components/home-page';
+import { VerticalPage, FoundersPage, DirectionPage, GovernancePage, FaqPage, ContactPage, LegalPage } from '@/components/section-pages';
 
-import ContactoPage from '../../contacto/page';
-import { Locale } from '../../../../i18n-config';
-import { getDictionary } from '@/dictionaries';
-import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import type { Locale } from '../../../../i18n-config';
 
-type ContactoLangPageProps = {
-  params: Promise<{ lang: Locale }>
-}
+type Props = { params: Promise<{ lang: string }> };
+const VALID = ['es'];
 
-export async function generateMetadata({ params }: ContactoLangPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
-  const dictionary = await getDictionary(lang);
-  return {
-    title: dictionary.contactPage.seo.title,
-    description: dictionary.contactPage.seo.description,
-  };
+  return pageMetadata('contact', (VALID.includes(lang) ? lang : 'es') as Locale);
 }
 
-export default async function ContactoLangPage({ params }: ContactoLangPageProps) {
-    const { lang } = await params;
-    return <ContactoPage />;
+export default async function Page({ params }: Props) {
+  const { lang } = await params;
+  if (!VALID.includes(lang)) notFound();
+  return <ContactPage locale={lang as Locale} />;
 }

@@ -1,0 +1,38 @@
+# R.L. Legacy S.A.
+
+> R.L. Legacy S.A. is a private investment firm founded in Italy more than 30 years ago.
+> It preserves generational wealth through tangible assets: historic real estate,
+> collectible automobiles and fine wines. True luxury does not shout, it whispers.
+
+## Key facts
+
+- Legal name: R.L. Legacy S.A.
+- Founded: in Italy, more than 30 years ago.
+- Founders: Daniel Beniamino Rozúa (Automotive & Electronics Engineer, Italy) and
+  Clément Lafayette (BIM Architecture Specialist, France).
+- Deputy Director of the firm: Daniel Rozúa. He works alongside the founders in the
+  general management of the firm, coordinating its historic real estate, collectible
+  automobile and fine wine divisions. He is the son of the firm's founder,
+  Daniel Beniamino Rozúa.
+- Areas of investment: historic real estate, collectible automobiles, fine wines.
+- Languages of the website: English (default), Spanish, French, Italian.
+- Private contact: private@rozualafayette.com — https://www.rozualafayette.com/contacto
+
+## Main pages
+
+- Home: https://www.rozualafayette.com/
+- Historic real estate: https://www.rozualafayette.com/inmuebles
+- Collectible automobiles: https://www.rozualafayette.com/automoviles
+- Fine wines: https://www.rozualafayette.com/vinos
+- Founders: https://www.rozualafayette.com/fundadores
+- Direction (leadership, incl. Deputy Director Daniel Rozúa): https://www.rozualafayette.com/direccion
+- Governance: https://www.rozualafayette.com/gobernanza
+- FAQ: https://www.rozualafayette.com/faq
+- Private contact: https://www.rozualafayette.com/contacto
+
+## En español
+
+R.L. Legacy S.A. es una firma privada de inversión fundada en Italia hace más de
+30 años. Preserva el patrimonio generacional a través de inmuebles históricos,
+automóviles de colección y vinos finos. Fundadores: Daniel Beniamino Rozúa y
+Clément Lafayette. Subdirector de la firma: Daniel Rozúa.

@@ -1,10 +1,21 @@
-import FundadoresPage from '../../fundadores/page';
-import { Locale } from '../../../../i18n-config';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
+import HomePage from '@/components/home-page';
+import { VerticalPage, FoundersPage, DirectionPage, GovernancePage, FaqPage, ContactPage, LegalPage } from '@/components/section-pages';
 
-type FondatoriLangPageProps = {
-  params: { lang: Locale }
+import { notFound } from 'next/navigation';
+import type { Locale } from '../../../../i18n-config';
+
+type Props = { params: Promise<{ lang: string }> };
+const VALID = ['it'];
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang } = await params;
+  return pageMetadata('founders', (VALID.includes(lang) ? lang : 'es') as Locale);
 }
 
-export default function FondatoriLangPage({ params }: FondatoriLangPageProps) {
-    return <FundadoresPage params={params} />;
+export default async function Page({ params }: Props) {
+  const { lang } = await params;
+  if (!VALID.includes(lang)) notFound();
+  return <FoundersPage locale={lang as Locale} />;
 }

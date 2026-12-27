@@ -1,45 +1,45 @@
 import type { NextConfig } from 'next';
+import { ROUTES, LOCALES, localizedPath, type PageKey } from './src/lib/routes';
 
 const nextConfig: NextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   images: {
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-      {
-        protocol: 'http',
-        hostname: '**',
-      },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'www.weekendinitaly.com' },
+      { protocol: 'https', hostname: 'www.fondazionealberodoro.org' },
+      { protocol: 'https', hostname: 'upload.wikimedia.org' },
+      { protocol: 'https', hostname: 'www.whitemad.pl' },
     ],
   },
   async redirects() {
-    return [
-      // ✅ /en con prefijo → sin prefijo (en es el locale default)
+    const redirects: { source: string; destination: string; permanent: boolean }[] = [
       { source: '/en', destination: '/', permanent: true },
       { source: '/en/:path*', destination: '/:path*', permanent: true },
-
-      // ✅ Slugs italianos en locales incorrectos
-      { source: '/es/immobili', destination: '/es/inmuebles', permanent: true },
-      { source: '/it/automoviles', destination: '/it/automobili', permanent: true },
-      { source: '/it/automóviles', destination: '/it/automobili', permanent: true },
-
-      // ✅ Slugs incorrectos en francés
-      { source: '/fr/contacto', destination: '/fr/contact', permanent: true },
-      { source: '/fr/politica-de-privacidad', destination: '/fr/politique-de-confidentialite', permanent: true },
-      { source: '/fr/inmuebles', destination: '/fr/immobilier', permanent: true },
-      { source: '/fr/vinos', destination: '/fr/vins', permanent: true },
-      { source: '/fr/fundadores', destination: '/fr/fondateurs', permanent: true },
-      { source: '/fr/gobernanza', destination: '/fr/gouvernance', permanent: true },
-      { source: '/fr/automoviles', destination: '/fr/automobiles', permanent: true },
-      { source: '/fr/direccion', destination: '/fr/direction', permanent: true },
-    ]
+    ];
+    // Slugs cruzados entre idiomas -> URL canónica de ese idioma (301)
+    for (const key of Object.keys(ROUTES) as PageKey[]) {
+      if (key === 'home') continue;
+      const allSlugs = new Set(LOCALES.map((l) => ROUTES[key][l]));
+      for (const locale of ['es', 'fr', 'it'] as const) {
+        for (const slug of allSlugs) {
+          if (slug !== ROUTES[key][locale]) {
+            redirects.push({ source: `/${locale}${slug}`, destination: localizedPath(key, locale), permanent: true });
+          }
+        }
+      }
+    }
+    return redirects;
+  },
+  async headers() {
+    return [{
+      source: '/:path*',
+      headers: [
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+      ],
+    }];
   },
 };
 

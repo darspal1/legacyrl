@@ -1,10 +1,21 @@
-import DireccionPage from '../../direccion/page';
-import { Locale } from '../../../../i18n-config';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
+import HomePage from '@/components/home-page';
+import { VerticalPage, FoundersPage, DirectionPage, GovernancePage, FaqPage, ContactPage, LegalPage } from '@/components/section-pages';
 
-type DirectionLangPageProps = {
-  params: { lang: Locale }
+import { notFound } from 'next/navigation';
+import type { Locale } from '../../../../i18n-config';
+
+type Props = { params: Promise<{ lang: string }> };
+const VALID = ['fr'];
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang } = await params;
+  return pageMetadata('direction', (VALID.includes(lang) ? lang : 'es') as Locale);
 }
 
-export default function DirectionLangPage({ params }: DirectionLangPageProps) {
-    return <DireccionPage params={params} />;
+export default async function Page({ params }: Props) {
+  const { lang } = await params;
+  if (!VALID.includes(lang)) notFound();
+  return <DirectionPage locale={lang as Locale} />;
 }
