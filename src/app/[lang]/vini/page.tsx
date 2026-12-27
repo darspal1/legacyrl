@@ -1,10 +1,21 @@
-import VinosPage from '../../vinos/page';
-import { Locale } from '../../../../i18n-config';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
+import HomePage from '@/components/home-page';
+import { VerticalPage, FoundersPage, DirectionPage, GovernancePage, FaqPage, ContactPage, LegalPage } from '@/components/section-pages';
 
-type ViniLangPageProps = {
-  params: { lang: Locale }
+import { notFound } from 'next/navigation';
+import type { Locale } from '../../../../i18n-config';
+
+type Props = { params: Promise<{ lang: string }> };
+const VALID = ['it'];
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang } = await params;
+  return pageMetadata('wines', (VALID.includes(lang) ? lang : 'es') as Locale);
 }
 
-export default function ViniLangPage({ params }: ViniLangPageProps) {
-    return <VinosPage params={params} />;
+export default async function Page({ params }: Props) {
+  const { lang } = await params;
+  if (!VALID.includes(lang)) notFound();
+  return <VerticalPage pageKey="wines" locale={lang as Locale} />;
 }

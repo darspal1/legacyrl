@@ -1,23 +1,21 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
+import HomePage from '@/components/home-page';
+import { VerticalPage, FoundersPage, DirectionPage, GovernancePage, FaqPage, ContactPage, LegalPage } from '@/components/section-pages';
 
-import DireccionPage from '../../direccion/page';
-import { Locale } from '../../../../i18n-config';
-import { getDictionary } from '@/dictionaries';
-import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import type { Locale } from '../../../../i18n-config';
 
-type DireccionLangPageProps = {
-  params: Promise<{ lang: Locale }>
-}
+type Props = { params: Promise<{ lang: string }> };
+const VALID = ['es'];
 
-export async function generateMetadata({ params }: DireccionLangPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
-  const dictionary = await getDictionary(lang);
-  return {
-    title: dictionary.directionPage.seo.title,
-    description: dictionary.directionPage.seo.description,
-  };
+  return pageMetadata('direction', (VALID.includes(lang) ? lang : 'es') as Locale);
 }
 
-export default async function DireccionLangPage({ params }: DireccionLangPageProps) {
-    const { lang } = await params;
-    return <DireccionPage params={{ lang }} />;
+export default async function Page({ params }: Props) {
+  const { lang } = await params;
+  if (!VALID.includes(lang)) notFound();
+  return <DirectionPage locale={lang as Locale} />;
 }

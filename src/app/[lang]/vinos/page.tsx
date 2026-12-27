@@ -1,23 +1,21 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/site';
+import HomePage from '@/components/home-page';
+import { VerticalPage, FoundersPage, DirectionPage, GovernancePage, FaqPage, ContactPage, LegalPage } from '@/components/section-pages';
 
-import VinosPage from '../../vinos/page';
-import { Locale } from '../../../../i18n-config';
-import { getDictionary } from '@/dictionaries';
-import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import type { Locale } from '../../../../i18n-config';
 
-type VinosLangPageProps = {
-  params: Promise<{ lang: Locale }>
-}
+type Props = { params: Promise<{ lang: string }> };
+const VALID = ['es'];
 
-export async function generateMetadata({ params }: VinosLangPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
-  const dictionary = await getDictionary(lang);
-  return {
-    title: dictionary.winesPage.seo.title,
-    description: dictionary.winesPage.seo.description,
-  };
+  return pageMetadata('wines', (VALID.includes(lang) ? lang : 'es') as Locale);
 }
 
-export default async function ViniLangPage({ params }: VinosLangPageProps) {
-    const { lang } = await params;
-    return <VinosPage params={{ lang }} />;
+export default async function Page({ params }: Props) {
+  const { lang } = await params;
+  if (!VALID.includes(lang)) notFound();
+  return <VerticalPage pageKey="wines" locale={lang as Locale} />;
 }

@@ -16,7 +16,7 @@ export default {
       },
     },
     extend: {
-      typography: ({ theme }) => ({
+      typography: ({ theme }: { theme: (path: string) => string }) => ({
         DEFAULT: {
           css: {
             '--tw-prose-body': theme('colors.foreground'),
@@ -55,8 +55,10 @@ export default {
         },
       }),
       fontFamily: {
-        body: ['Alegreya', 'serif'],
-        headline: ['Cormorant Garamond', 'serif'],
+        body: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-cormorant)', 'Georgia', 'serif'],
+        headline: ['var(--font-cormorant)', 'Georgia', 'serif'],
         code: ['monospace'],
       },
       colors: {
@@ -159,5 +161,5 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate'), require('@tailwindcss/typography')],
+  plugins: [],
 } satisfies Config;

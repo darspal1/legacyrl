@@ -1,15 +1,18 @@
-
 {
   "splash": {
     "seo": {
       "title": "Inicio | R.L. Legacy S.A.",
-      "description": "Custodios del buen vivir y arquitectos de legados familiares. Inversiones patrimoniales en vinos, automóviles e inmuebles."
+      "description": "R.L. Legacy S.A., firma privada de inversión fundada en Italia hace más de 30 años. Custodios del buen vivir y arquitectos de legados familiares: inmuebles históricos, automóviles de colección y vinos finos."
     },
     "title": "R.L. Legacy S.A.",
-    "subtitle": "DONDE EL PATRIMONIO... {{logo}} ESCRIBE SU HISTORIA.",
+    "subtitle": "DONDE EL PATRIMONIO ESCRIBE SU HISTORIA.",
     "description1": "En un mundo efímero, R.L. Legacy S.A. se erige como un bastión de permanencia. No somos simplemente una firma de inversión; somos custodios del buen vivir y arquitectos de legados familiares.",
     "description2": "Nacida de la unión de una selecta sociedad de inversionistas, nuestra firma fue concebida bajo una premisa inquebrantable: el verdadero lujo no grita, susurra.",
-    "enterButton": "[ ENTRAR ]"
+    "enterButton": "Entrar",
+    "eyebrow": "Firma privada de inversión",
+    "contactPrivate": "Contacto privado",
+    "playVideo": "Reproducir video",
+    "heritage": "Fundada en Italia hace más de 30 años, R.L. Legacy S.A. preserva el patrimonio generacional a través de inmuebles históricos, automóviles de colección y vinos finos."
   },
   "mainMenu": {
     "items": [
@@ -198,7 +201,7 @@
     },
     "title": "Fundadores",
     "hero": "Donde la ingeniería y la arquitectura construyen un legado.",
-    "intro1": "R.L. Legacy S.A. nace del encuentro entre dos visiones complementarias: la ingeniería aplicada al patrimonio y la arquitectura dedicada a la excelencia.",
+    "intro1": "R.L. Legacy S.A. nace del encuentro entre dos visiones complementarias: la ingeniería aplicada al patrimonio y la arquitectura dedicada a la excelencia. Fundada en Italia hace más de 30 años, R.L. Legacy S.A. preserva el patrimonio generacional a través de inmuebles históricos, automóviles de colección y vinos finos.",
     "intro2": "Nuestros fundadores representan dos corrientes esenciales: la precisión técnica y la estética estructural. Juntos, han dado forma a una firma que no solo invierte, sino que preserva legado.",
     "founders": [
       {
@@ -230,12 +233,12 @@
         "id": "south-america",
         "title": "Sudamérica",
         "director": "Daniel Rozúa",
-        "directorLabel": "Director Regional:",
-        "directorDescription": "Como Director Regional e hijo del fundador de la firma, Daniel Beniamino Rozúa, es responsable de la expansión patrimonial en mercados emergentes de alto valor. Lidera las operaciones automotrices, inmobiliarias y vitivinícolas en Sudamérica con un enfoque que combina precisión técnica, visión estratégica y un profundo conocimiento del patrimonio regional.",
+        "directorLabel": "Subdirector de la firma:",
+        "directorDescription": "Como Subdirector de la firma, Daniel Rozúa acompaña a los fundadores en la dirección general de R.L. Legacy S.A., coordinando las divisiones de inmuebles históricos, automóviles de colección y vinos finos con rigor técnico y visión estratégica. Hijo del fundador de la firma, Daniel Beniamino Rozúa, vela por el estándar de la casa en todos los mercados donde opera la firma.",
         "subDirector": "Facundo Stirling Ruaulth",
         "subDirectorLabel": "Sub-Director:",
         "subDirectorDescription": "Como Sub-Director, colabora en la gestión operativa y expansión patrimonial en Sudamérica, coordinando las áreas automotriz, inmobiliaria y vitivinícola con rigor técnico y visión estratégica.",
-        "description": "Como Director Regional e hijo del fundador de la firma, Daniel Beniamino Rozúa, es responsable de la expansión patrimonial en mercados emergentes de alto valor. Lidera las operaciones automotrices, inmobiliarias y vitivinícolas en Sudamérica con un enfoque que combina precisión técnica, visión estratégica y un profundo conocimiento del patrimonio regional."
+        "description": "Como Subdirector de la firma, Daniel Rozúa acompaña a los fundadores en la dirección general de R.L. Legacy S.A., coordinando las divisiones de inmuebles históricos, automóviles de colección y vinos finos con rigor técnico y visión estratégica. Hijo del fundador de la firma, Daniel Beniamino Rozúa, vela por el estándar de la casa en todos los mercados donde opera la firma."
       },
       {
         "id": "north-america",
@@ -258,7 +261,12 @@
         "directorLabel": "",
         "description": ""
       }
-    ]
+    ],
+    "leadership": {
+      "name": "Daniel Rozúa",
+      "title": "Subdirector de la firma",
+      "description": "Como Subdirector de la firma, Daniel Rozúa acompaña a los fundadores en la dirección general de R.L. Legacy S.A., coordinando las divisiones de inmuebles históricos, automóviles de colección y vinos finos con rigor técnico y visión estratégica. Hijo del fundador de la firma, Daniel Beniamino Rozúa, vela por el estándar de la casa en todos los mercados donde opera la firma."
+    }
   },
   "contactPage": {
     "seo": {
@@ -277,10 +285,20 @@
       "countryPlaceholder": "País desde donde nos contacta",
       "interest": "Área de interés",
       "interestPlaceholder": "Seleccione un área",
-      "interests": ["Automóviles", "Inmuebles", "Vinos", "Otro"],
+      "interests": [
+        "Automóviles",
+        "Inmuebles",
+        "Vinos",
+        "Otro"
+      ],
       "callMethod": "Método preferido de llamada",
       "callMethodPlaceholder": "Seleccione una plataforma",
-      "callMethods": ["Skype", "Zoom", "Google Meet", "Teams"],
+      "callMethods": [
+        "Skype",
+        "Zoom",
+        "Google Meet",
+        "Teams"
+      ],
       "callId": "Usuario o ID de videollamada",
       "callIdPlaceholder": "Su ID para la plataforma elegida",
       "message": "Mensaje",
@@ -335,6 +353,14 @@
     "title": "Preguntas Frecuentes",
     "intro": "A continuación, respondemos algunas de las consultas más habituales sobre nuestra firma, nuestros principios y nuestro método de trabajo.",
     "faqs": [
+      {
+        "question": "¿Dónde y cuándo fue fundada R.L. Legacy S.A.?",
+        "answer": "R.L. Legacy S.A. fue fundada en Italia hace más de 30 años. Desde entonces, la firma preserva el patrimonio generacional a través de activos tangibles: inmuebles históricos, automóviles de colección y vinos finos."
+      },
+      {
+        "question": "¿Quién dirige R.L. Legacy S.A.?",
+        "answer": "La firma fue fundada por Daniel Beniamino Rozúa y Clément Lafayette. Daniel Rozúa es el Subdirector de la firma y acompaña a los fundadores en su dirección general."
+      },
       {
         "question": "¿En qué áreas de inversión se especializa R.L. Legacy S.A.?",
         "answer": "Nuestra firma se concentra en tres pilares de inversión patrimonial: Vinos de colección y añadas singulares; Automóviles icónicos y de producción limitada; e Inmuebles con valor histórico y arquitectónico. Cada área es gestionada por curadores y especialistas dedicados."
@@ -431,7 +457,11 @@
     "terms": "Términos y Condiciones",
     "governance": "Gobernanza",
     "faq": "FAQ",
-    "contact": "Contacto Privado"
+    "contact": "Contacto Privado",
+    "privacyLink": "/politica-de-privacidad",
+    "termsLink": "/terminos-y-condiciones",
+    "governanceLink": "/gobernanza",
+    "contactLink": "/contacto"
   },
   "testimonials": {
     "title": "La Voz de nuestros Clientes",
