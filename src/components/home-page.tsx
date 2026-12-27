@@ -25,32 +25,40 @@ export default async function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <>
-      {/* Hero: video yate, contenido CENTRADO */}
-      <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#10181B] text-[#FAF7F2]">
+      {/* Hero: video protagonista; texto compacto en el tercio inferior */}
+      <section className="relative flex min-h-[100svh] items-end justify-center overflow-hidden bg-[#10181B] text-[#FAF7F2]">
         <HeroVideo playLabel={s.playVideo} />
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,20,20,.55)_0%,rgba(16,20,20,.18)_32%,rgba(16,20,20,.28)_62%,rgba(16,20,20,.72)_100%)]" />
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(16,20,20,.42)_0%,transparent_68%)]" />
-        <div className="relative z-10 mx-auto w-full max-w-4xl px-5 pb-24 pt-36 text-center md:px-10">
-          <p className="flex items-center justify-center gap-4 text-[11px] font-medium uppercase tracking-[0.28em] text-[#E9E1D3]">
-            <span aria-hidden className="h-px w-10 bg-[#C8A96A]" />{s.eyebrow}<span aria-hidden className="h-px w-10 bg-[#C8A96A]" />
+        {/* Velo: suave arriba para la cabecera, fuerte abajo para leer sin competir con el yate */}
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(13,18,20,.5)_0%,rgba(13,18,20,.04)_24%,rgba(13,18,20,.16)_42%,rgba(13,18,20,.58)_62%,rgba(10,14,16,.88)_82%,rgba(10,14,16,.95)_100%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_88%,rgba(10,14,16,.55)_0%,transparent_70%)]" />
+        <div className="relative z-10 mx-auto w-full max-w-3xl px-5 pb-14 pt-44 text-center md:px-10 md:pb-16">
+          <p className="hero-rise hero-rise-1 flex items-center justify-center gap-4 text-[10px] font-medium uppercase tracking-[0.3em] text-[#E9E1D3]">
+            <span aria-hidden className="h-px w-8 bg-[#C8A96A]" />{s.eyebrow}<span aria-hidden className="h-px w-8 bg-[#C8A96A]" />
           </p>
-          <h1 className="mt-8 font-headline text-[clamp(3.2rem,10vw,7.5rem)] font-medium leading-[0.98] [text-shadow:0_2px_30px_rgba(0,0,0,.35)]">
+          <h1 className="hero-rise hero-rise-2 mt-5 font-headline text-[clamp(2.7rem,6.5vw,4.9rem)] font-medium leading-[1.02] [text-shadow:0_2px_26px_rgba(0,0,0,.45)]">
             R.L. Legacy S.A.
           </h1>
-          <p className="mt-5 font-headline text-[clamp(1.5rem,4vw,2.6rem)] italic leading-snug text-[#F3EDE1] [text-shadow:0_1px_18px_rgba(0,0,0,.4)]">
+          <p className="hero-rise hero-rise-3 mt-3 font-headline text-[clamp(1.25rem,2.6vw,1.8rem)] italic leading-snug text-[#F3EDE1] [text-shadow:0_1px_16px_rgba(0,0,0,.5)]">
             {subtitle}
           </p>
-          <div className="mx-auto mt-9 max-w-2xl space-y-5 text-[15px] leading-relaxed text-[#FAF7F2]/92 md:text-base [text-shadow:0_1px_12px_rgba(0,0,0,.45)]">
+          <div className="hero-rise hero-rise-4 mx-auto mt-6 max-w-xl space-y-3.5 text-sm leading-relaxed text-[#FAF7F2]/92 md:text-[15px] [text-shadow:0_1px_12px_rgba(0,0,0,.55)]">
             <p>{s.description1}</p>
             <p>{s.description2}</p>
           </div>
-          <div className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a href="#indice" className="btn-luxury bg-[#FAF7F2] text-[#1C1A17] hover:bg-[#E9E1D3]">{s.enterButton}</a>
-            <Link href={localizedPath('contact', locale)} className="btn-luxury border border-[#FAF7F2]/80 text-[#FAF7F2] hover:bg-[#FAF7F2] hover:text-[#1C1A17]">
+          <div className="hero-rise hero-rise-5 mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+            <a href="#indice" className="btn-luxury h-[48px] bg-[#FAF7F2] px-9 text-[#1C1A17] hover:bg-[#E9E1D3]">{s.enterButton}</a>
+            <Link href={localizedPath('contact', locale)} className="btn-luxury h-[48px] border border-[#FAF7F2]/80 px-9 text-[#FAF7F2] hover:bg-[#FAF7F2] hover:text-[#1C1A17]">
               {s.contactPrivate}
             </Link>
           </div>
+          <div aria-hidden className="scroll-line mx-auto mt-10 hidden md:block" />
         </div>
+        <p className="absolute bottom-4 left-5 z-10 text-[10px] tracking-[0.08em] text-[#FAF7F2]/55">
+          Video:{' '}
+          <a href="https://www.pexels.com/video/aerial-view-of-yacht-near-hvar-croatia-37975822/" target="_blank" rel="noreferrer" className="underline-offset-2 transition-colors hover:text-[#FAF7F2] hover:underline">
+            Roger Holzberg / Pexels
+          </a>
+        </p>
       </section>
 
       {/* Índice editorial 01–06 */}
@@ -71,9 +79,9 @@ export default async function HomePage({ locale }: { locale: Locale }) {
                     <span className="mt-2 block text-sm text-muted-foreground">{item.subtitle}</span>
                   </span>
                   {image && (
-                    <span className="relative hidden h-[120px] overflow-hidden md:block">
+                    <span className="img-frame relative hidden h-[120px] overflow-hidden md:block">
                       <Image src={image.imageUrl} alt={item.title} fill sizes="320px"
-                        className="object-cover saturate-[.88] transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]" />
+                        className="object-cover saturate-[.88]" />
                     </span>
                   )}
                   <span aria-hidden className="font-headline text-3xl text-primary-strong transition-transform duration-700 group-hover:translate-x-1.5">→</span>

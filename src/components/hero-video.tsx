@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Fondo de video del hero: yate de lujo, toma aérea cenital (stock libre Pexels,
+ * Fondo de video del hero: yate navegando entre islas cerca de Hvar, Croacia (Pexels,
  * ver public/VIDEO-LICENSE.md). Autoplay silenciado en bucle; si el navegador lo
  * bloquea, aparece un botón discreto. Respeta reduced-motion y ahorro de datos.
  */
@@ -13,7 +13,7 @@ export default function HeroVideo({ playLabel }: { playLabel: string }) {
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    video.playbackRate = 0.85;
+    video.playbackRate = 0.9;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (reduced || saveData) { setBlocked(true); return; }
@@ -42,9 +42,9 @@ export default function HeroVideo({ playLabel }: { playLabel: string }) {
     <>
       <video
         ref={ref}
-        className="absolute inset-0 h-full w-full object-cover [filter:saturate(.88)_brightness(.92)]"
-        src="/yate-hero.mp4"
-        poster="/yate-poster.jpg"
+        className="hero-zoom absolute inset-0 h-full w-full object-cover object-[50%_38%] [filter:saturate(.94)_brightness(.96)]"
+        src="/yate-hvar.mp4"
+        poster="/yate-hvar-poster.jpg"
         autoPlay muted loop playsInline preload="auto"
         aria-hidden="true" tabIndex={-1}
       />
